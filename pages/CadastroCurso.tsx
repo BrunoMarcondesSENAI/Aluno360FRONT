@@ -4,15 +4,15 @@ import { useNavigate, useParams } from 'react-router-dom'
 
 import './Alunos.css'
 
-function CadastroCursos() {
+function CadastroCurso() {
 
     const navigate = useNavigate()
     const { id } = useParams()
 
     const [nome, setNome] = useState('')
     const [instituicao, setInstituicao] = useState('')
-    const [carcaHoraria, setCargaHoraria] = useState('')
-    const [area, setArea] = useState('')
+    const [cargaHoraria, setCargaHoraria] = useState('')
+    const [area, setArea] = useState('Programação')
     const [nivel, setNivel] = useState('')
     const [status, setStatus] = useState('Ativo')
 
@@ -27,20 +27,20 @@ function CadastroCursos() {
             `http://localhost:8080/cursos/${id}`
         )
 
-        setNome(response.data.Nome)
-        setInstituicao(String(response.data.instituicao))
-        setCargaHoraria(response.data.cargaHoraria)
+        setNome(response.data.nome)
+        setInstituicao(response.data.instituicao)
+        setCargaHoraria(String(response.data.cargaHoraria))
         setArea(response.data.area)
-        setNivel(response.data.Nivel
+        setNivel(response.data.nivel)
         setStatus(response.data.status)
     }
 
-    async function salvarTarefa() {
+    async function salvarCurso() {
 
-        const aluno = {
+        const curso = {
             nome,
             instituicao,
-            carcaHoraria,
+            cargaHoraria,
             area,
             nivel,
             status
@@ -48,29 +48,29 @@ function CadastroCursos() {
 
         if (id) {
             await axios.put(
-                `http://localhost:8080/curso/${id}`,
-                aluno
+                `http://localhost:8080/cursos/${id}`,
+                curso
             )
 
             alert('Curso atualizado com sucesso!')
         } else {
             await axios.post(
-                'http://localhost:8080/curso',
-                aluno
+                'http://localhost:8080/cursos',
+                curso
             )
 
-            alert('Curso cadastrada com sucesso!')
+            alert('Curso cadastrado com sucesso!')
         }
 
-        navigate('/cursos/consulta')
+        navigate('/cursos')
     }
 
     return (
-        <div className="cursos-pagina">
+        <div className="alunos-pagina">
 
-            <div className="cursos-container">
+            <div className="alunos-container">
 
-                <div className="cursos-topo">
+                <div className="alunos-topo">
 
                     <div>
                         <h1>
@@ -78,12 +78,12 @@ function CadastroCursos() {
                         </h1>
 
                         <p>
-                            Preencha os dados do aluno abaixo
+                            Preencha os dados do curso abaixo
                         </p>
                     </div>
 
                     <button
-                        className="cursos-botao-voltar"
+                        className="alunos-botao-voltar"
                         onClick={() => navigate('/cursos/consulta')}
                     >
                         Consultar cursos
@@ -91,13 +91,13 @@ function CadastroCursos() {
 
                 </div>
 
-                <div className="cursos-form-card cursos-form-centralizado">
+                <div className="alunos-form-card alunos-form-centralizado">
 
                     <h2>
-                        {id ? 'Alterar informações' : 'Novo cursos'}
+                        {id ? 'Alterar informações' : 'Novo curso'}
                     </h2>
 
-                    <div className="cursos-formulario">
+                    <div className="alunos-formulario">
 
                         <input
                             type="text"
@@ -108,50 +108,51 @@ function CadastroCursos() {
 
                         <input
                             type="text"
-                            placeholder="instituicao"
+                            placeholder="Instituição"
                             value={instituicao}
                             onChange={(e) => setInstituicao(e.target.value)}
                         />
 
                         <input
                             type="text"
-                            placeholder="carga horária"
+                            placeholder="Carga horária"
                             value={cargaHoraria}
                             onChange={(e) => setCargaHoraria(e.target.value)}
                         />
 
-                        <input
-                            type="text"
-                            placeholder="Area"
+                        <select
                             value={area}
                             onChange={(e) => setArea(e.target.value)}
-                        />
+                        >
+                            <option value="Programação">Programação</option>
+                            <option value="Redes">Redes</option>
+                            <option value="Banco de Dados">Banco de Dados</option>
+                            <option value="Design">Design</option>
+                        </select>
 
                         <input
                             type="text"
-                            placeholder="nivel"
+                            placeholder="Nível"
                             value={nivel}
                             onChange={(e) => setNivel(e.target.value)}
                         />
-
                         <select
                             value={status}
                             onChange={(e) => setStatus(e.target.value)}
                         >
-                            <option value="Ativo">Ativa</option>
-                            <option value="Inativo">Inativa</option>
-                            <option value="Transferido">Transferida</option>
+                            <option value="Ativo">Ativo</option>
+                            <option value="Inativo">Inativo</option>
                         </select>
 
                         <button
-                            className="cursos-botao-salvar"
+                            className="alunos-botao-salvar"
                             onClick={salvarCurso}
                         >
                             {id ? 'Salvar alterações' : 'Cadastrar curso'}
                         </button>
 
                         <button
-                            className="cursos-botao-cancelar"
+                            className="alunos-botao-cancelar"
                             onClick={() => navigate('/logado')}
                         >
                             Voltar ao painel
@@ -167,4 +168,4 @@ function CadastroCursos() {
     )
 }
 
-export default CadastroCursos
+export default CadastroCurso
